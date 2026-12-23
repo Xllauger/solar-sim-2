@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar System Simulator — Three.js</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="ui">
+  <h1>&#9737; Solar System Simulator</h1>
+  <div id="date">—</div>
+  <div class="row">
+    <button id="centerBtn" title="Reset to the initial overview (C)">&#9678; Center</button>
+    <button id="nowBtn" title="Jump to current date">Now</button>
+    <select id="focusSel"><option value="free">Free camera</option></select>
+  </div>
+  <div class="row">
+    <label>Speed</label>
+    <input type="range" id="speed" min="0" max="4" step="1" value="0">
+    <span id="speedLabel"></span>
+  </div>
+  <div class="row">
+    <label>Size</label>
+    <input type="range" id="sizeMul" min="0.4" max="3" step="0.05" value="1">
+    <span id="sizeLabel" style="min-width:40px;text-align:right;color:#ffd98a">×1.0</span>
+  </div>
+  <div class="chk"><input type="checkbox" id="chkOrbits" checked><label for="chkOrbits">Orbit lines</label></div>
+  <div class="chk"><input type="checkbox" id="chkLabels" checked><label for="chkLabels">Labels</label></div>
+  <div class="chk"><input type="checkbox" id="chkBelt" checked><label for="chkBelt">Asteroid belt</label></div>
+  <div class="chk"><input type="checkbox" id="chkMoonOrbits"><label for="chkMoonOrbits">Moon orbits</label></div>
+  <div class="chk"><input type="checkbox" id="chkRealRot"><label for="chkRealRot">Real rotation speed</label></div>
+  <div id="help">Drag: rotate &middot; Wheel: zoom &middot; Right-drag: pan<br>
+  Click a body to follow it &middot; Space: pause &middot; C: center &middot; O: orbits &middot; L: labels &middot; M: moon orbits<br>
+  Orbits from Keplerian elements (J2000). Sizes &amp; moon distances exaggerated for visibility.</div>
+</div>
+<div id="info">
+  <div id="infoName"></div>
+  <div id="infoType"></div>
+  <table>
+    <tr><td>Distance from Sun</td><td id="infoDist">—</td></tr>
+    <tr><td>Orbital period</td><td id="infoPeriod">—</td></tr>
+    <tr><td>Radius</td><td id="infoRadius">—</td></tr>
+    <tr><td>Day length</td><td id="infoDay">—</td></tr>
+    <tr><td>Axial tilt</td><td id="infoTilt">—</td></tr>
+    <tr id="rowOrbitR" style="display:none"><td>Orbit radius</td><td id="infoOrbitR">—</td></tr>
+    <tr><td>Moons</td><td id="infoMoons">—</td></tr>
+  </table>
+  <div id="infoNote"></div>
+</div>
+<div id="loading">
+  <div>
+    <div class="spinner"></div>
+    <div>Loading Solar System&hellip;</div>
+    <div class="sub">generating planets, moons &amp; belts &mdash; the first load may take a few seconds</div>
+  </div>
+</div>
+<div id="err"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script src="js/load-hint.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
